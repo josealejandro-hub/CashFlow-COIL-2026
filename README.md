@@ -1,60 +1,125 @@
-# CashFlow - COIL 2026
+# CashFlow | COIL 2026
 
-Sistema básico de gestión de ventas para pequeños negocios, desarrollado en Python con programación orientada a objetos.
+Sistema de gestión de ventas para pequeños negocios desarrollado en Python con programación orientada a objetos y una interfaz gráfica en Tkinter.
 
-**Equipo:** EsmeTech | Ecuador | Modalidad individual
+![Python](https://img.shields.io/badge/Python-3.9%2B-3776AB?logo=python&logoColor=white) ![Tkinter](https://img.shields.io/badge/Interfaz-Tkinter-555555) ![Pruebas](https://img.shields.io/badge/Pruebas-6%20aprobadas-238636)
+
+**Equipo:** EsmeTech · Ecuador  
+**Modalidad:** Individual  
+**Proyecto:** COIL Internacional 2026 — PUCE Esmeraldas y UFPS Ocaña
 
 ## Descripción
 
-El registro manual de ventas puede generar errores en los cálculos y dificultar el control de los ingresos. CashFlow permite organizar los productos de una venta, calcular subtotales y obtener un comprobante sencillo.
+En los pequeños negocios, llevar las ventas de forma manual puede provocar errores en los cálculos y dificultar el control de los ingresos. CashFlow permite agregar productos a una venta, calcular el total y consultar los comprobantes generados durante la ejecución del programa.
 
-Esta versión corresponde al prototipo de la sesión 2 del COIL.
+## Objetivo
+
+Facilitar el registro de ventas y reducir los errores de cálculo mediante un sistema de escritorio sencillo.
 
 ## Tecnologías utilizadas
 
 - Python 3.9 o superior
-- Decimal (biblioteca estándar de Python)
-- Git y GitHub
+- Tkinter y ttk para la interfaz gráfica
+- Decimal para los valores monetarios
+- unittest para las pruebas
+- Visual Studio Code y GitHub
 
-## Clases del sistema
+## Funcionalidades principales
 
-| Clase | Función |
+- Selección de productos de un catálogo de ejemplo.
+- Ingreso de cantidades y eliminación de líneas del carrito.
+- Cálculo automático de subtotales y total de venta.
+- Generación de comprobantes simples.
+- Consulta de las ventas registradas durante la sesión.
+
+## Diseño orientado a objetos
+
+| Clase | Responsabilidad |
 | --- | --- |
-| Producto | Guarda el nombre, identificador y precio del producto. |
-| DetalleVenta | Registra la cantidad y el precio de la venta y calcula el subtotal. |
-| Venta | Agrupa los detalles, calcula el total y genera el comprobante. |
+| `Producto` | Almacena el identificador, nombre y precio. |
+| `DetalleVenta` | Registra el producto, cantidad y precio unitario; calcula el subtotal. |
+| `Venta` | Agrupa los detalles, calcula el total y genera el comprobante. |
+| `AplicacionCashFlow` | Gestiona la interfaz gráfica y las acciones del usuario. |
 
-## Diagrama de clases
+### Diagrama UML del modelo de ventas (sesión 2)
 
-![Diagrama UML del prototipo](assets/diagrama_uml.png)
+![Diagrama de clases](assets/diagrama_uml.png)
+
+En la sesión 3, `AplicacionCashFlow` utiliza las clases del modelo para gestionar las ventas desde la interfaz sin modificar la lógica del prototipo.
+
+## Capturas del sistema
+
+### Interfaz principal
+
+![Ventana de nueva venta](assets/interfaz_principal.png)
+
+### Nueva venta
+
+![Carrito con productos y total](assets/nueva_venta.png)
+
+La venta de prueba contiene dos unidades de arroz, tres de leche y una de aceite, con un total de **$10.25**.
+
+### Ventas registradas y comprobante
+
+![Historial y comprobante](assets/ventas_registradas.png)
+
+## Pruebas de funcionamiento
+
+Las seis pruebas automatizadas se ejecutaron correctamente en Windows. Se verificaron cantidades inválidas, precios negativos, conservación del precio histórico, cálculo del total, generación del comprobante y venta vacía.
+
+![Resultado de unittest](assets/pruebas.png)
 
 ## Estructura del proyecto
 
 ```text
 CashFlow-COIL-2026/
 ├── assets/
-│   └── diagrama_uml.png
+│   ├── diagrama_uml.png
+│   ├── interfaz_principal.png
+│   ├── nueva_venta.png
+│   ├── ventas_registradas.png
+│   └── pruebas.png
 ├── cashflow.py
+├── interfaz.py
+├── test_cashflow.py
 ├── .gitignore
 └── README.md
 ```
 
 ## Instrucciones de ejecución
 
-Abrir la carpeta del proyecto en Visual Studio Code y ejecutar en la terminal:
+1. Descargar el repositorio desde **Code > Download ZIP** y extraerlo.
+2. Abrir la carpeta que contiene `interfaz.py` en Visual Studio Code.
+3. Ejecutar en la terminal:
 
-```bash
+```powershell
+py interfaz.py
+```
+
+Para probar el modelo por consola:
+
+```powershell
 py cashflow.py
 ```
 
-Si se usa Linux o macOS, se puede ejecutar `python3 cashflow.py`.
+Para ejecutar las pruebas automatizadas:
 
-## Pruebas del prototipo
+```powershell
+py -m unittest -v
+```
 
-El archivo crea dos ventas de ejemplo y comprueba que sus totales sean $6.75 y $1.75. También verifica que modificar el precio de un producto no cambie el total de la venta anterior.
+En Linux o macOS se puede utilizar `python3` en lugar de `py`. Se necesita Python con Tkinter disponible; no hay dependencias externas de pip.
 
 ## Alcance
 
-Prototipo en consola. Los datos son de prueba y se mantienen en memoria. No utiliza base de datos ni genera facturas fiscales.
+El sistema utiliza un catálogo de ejemplo y mantiene el historial en memoria hasta cerrar el programa. No incluye base de datos, inventario persistente ni facturación fiscal.
 
-Proyecto COIL: PUCE Esmeraldas y UFPS Ocaña.
+## Autor
+
+**José Alejandro Calle Saltos**  
+Ingeniería en Tecnologías de la Información  
+Pontificia Universidad Católica del Ecuador — Sede Esmeraldas
+
+[Repositorio del proyecto](https://github.com/josealejandro-hub/CashFlow-COIL-2026)
+
+Se utilizó IA generativa como apoyo en el diseño, código y documentación. El funcionamiento se comprobó mediante pruebas y capturas de la ejecución.
